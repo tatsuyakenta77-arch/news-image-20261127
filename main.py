@@ -95,6 +95,8 @@ def check_jpeg(data):
 
 def validate(data):
     """Return (format, width, height) or exit with an error."""
+    if not data:
+        fail("entry.png is empty")
     if len(data) > MAX_BYTES:
         fail("image is %d bytes, over the 1 MiB limit" % len(data))
     if data.startswith(PNG_SIG):
